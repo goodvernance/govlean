@@ -4,11 +4,15 @@ import GovLean.Checks
 `lake exe check NAME FACTS.json` answers one question from facts in JSON (`-` reads standard input).
 `lake exe check --list` names the checks, `--form NAME` prints the JSON Schema of the facts, and `--forms` prints all of them.
 `lake exe check --lines FILE.jsonl` answers many: each line is `{"id": ..., "check": NAME, "facts": {...}}`.
+`lake exe check --version` prints the version of the library and that of the law.
 -/
 
 open Lean GovLean
 
-def usage : String := "usage: lake exe check NAME FACTS.json | --list | --form NAME | --forms | --lines FILE.jsonl"
+def usage : String := "usage: lake exe check NAME FACTS.json | --list | --form NAME | --forms | --lines FILE.jsonl | --version"
+
+/-- `Tests/Integration/test_programs.py` compares it with `lakefile.toml` and `sources/manifest.json`. -/
+def version : Json := Json.mkObj [("govlean", "0.1.0"), ("law", "Delaware General Corporation Law (8 Del. C. ch. 1)"), ("enacted_as_of", "2026-10-01")]
 
 def read (path : String) : IO String := do
   if path = "-" then (← IO.getStdin).readToEnd else IO.FS.readFile path
@@ -31,6 +35,7 @@ def about (c : Check) : Json := Json.mkObj
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["--list"] => for c in checks do IO.println s!"{c.name}: {c.title} ({c.rules.length} rules)"
+  | ["--version"] => IO.println version.compress
   | ["--forms"] => for c in checks do IO.println (about c).compress
   | ["--form", name] => match checks.find? (·.name = name) with
     | some c => IO.println (about c).pretty

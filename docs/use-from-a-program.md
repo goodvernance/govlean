@@ -1,6 +1,6 @@
 # Asking from another program
 
-Facts go in as JSON and the answer comes out as JSON, so any language can use the library.
+Facts go in as JSON and the answer comes out as JSON, so any language can use the library. For Python there is [a package](../python/README.md), with a server for AI assistants.
 
 ```
 $ lake exe check option-grant examples/grant.json
@@ -20,11 +20,12 @@ $ lake exe check option-grant examples/grant.json
 | `lake exe check --form option-grant` | Prints the facts that a check needs, as a JSON Schema |
 | `lake exe check option-grant FACTS.json` | Answers. `-` instead of a file reads standard input |
 | `lake exe check --lines FILE.jsonl` | Answers many: one `{"id": ..., "check": ..., "facts": {...}}` per line |
+| `lake exe check --version` | The version of the library, and of the law behind the rules |
 
 A reason that comes from a [court ruling](rulings.md) has the field `ruling` in place of `section`.
 
-The answer is `yes`, `no` or `open`. For a duty it is `met`, `missed` or `open`. A fact you do not know is `null` where the form allows it: the answer is then
-`open` if it turns on that fact. A thing that never happened is not the same as one that nobody knows about: where the form asks when something happened, write the day,
+The answer is `yes`, `no` or `open`. For a duty it is `met`, `missed` or `open`. A yes/no fact you do not know is `null` where the form allows it: the answer is then
+`open` if it turns on that fact. For most other facts `null` means "there is none", such as no par value; the form says what each fact means. A thing that never happened is not the same as one that nobody knows about: where the form asks when something happened, write the day,
 `"never"` or `null`. An unknown field or a missing required fact is an error, never a guess.
 
 If you know a fact only in part, give the values it can have, anywhere in the form: `{"one_of": [1, 2]}`, `{"one_of": [true, false]}`, or for days and whole numbers

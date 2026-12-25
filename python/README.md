@@ -1,0 +1,61 @@
+# GovLean for Python
+
+Delaware corporate law, codified as rules that a computer can check. You enter the facts of a corporate act, and GovLean answers **yes**, **no** or **open**, with the words of the law behind it.
+The rules are written in [Lean](https://lean-lang.org), and you do not need to know it.
+
+**Work in progress.** Names of checks and fields can still change, and some rules are missing or wrong.
+
+**This is not legal advice.** "Yes" means that the encoded rules are met, not that the act is safe.
+
+```python
+import govlean
+
+govlean.checks()                    # {"option-grant": "Option grants", ...}: the 355 checks
+govlean.form("option-grant")        # the facts it needs, as a JSON Schema, and the rules it applies
+
+answer = govlean.check("name-hold", {
+    "reserved": "2026-01-01", "neededOn": "2026-06-01", "applicant": "founder", "applicationComplete": True,
+    "renewedBySameApplicant": True, "usedBy": "applicant", "cancelled": "never",
+})
+answer.answer                       # "yes", "no" or "open"; for a duty "met", "missed" or "open"
+for reason in answer.reasons:       # the rules that are not met or still open
+    print(reason.status, reason.requirement, reason.section or reason.ruling, reason.quote)
+answer.not_given                    # the facts you left out, and what the rules read instead
+```
+
+- **A yes/no fact that you do not know**, or a day that can also be `"never"`, is `None`. The answer is then "open" if it turns on that fact. Never guess.
+- **For most other facts `None` means "there is none"**, such as no par value. The form says what each fact means. If you do not know, enter `{"one_of": [None, 1]}` with the values it can have.
+- **A fact that you know in part** is `{"one_of": [1, 2]}`, or `{"one_of": {"from": "2026-05-01", "to": "2026-05-07"}}`. `answer.versions` then shows which values lead to which answer.
+- **A day** is a `datetime.date` or `"2026-05-01"`.
+- **Facts that the form does not accept** raise `govlean.FactsError`, which says what is wrong.
+- `govlean.check_many([(name, facts), ...])` answers many at once. A refused question gives its `FactsError` in the list, and the others still get an answer.
+- `govlean.version()` gives the version of the library and of the law. Keep it next to an answer that you store.
+
+The facts stay on your computer: the package makes no network calls.
+
+## Use it from an AI assistant
+
+The package contains a server for MCP (Model Context Protocol), the way AI assistants call outside tools. The assistant fills in the facts, GovLean applies the rules, and you can check both.
+It has three tools: `list_checks`, `get_form` and `check`. [Install the package](#install-it) with the option `mcp`, then add the server to the settings of your assistant:
+
+```json
+{"mcpServers": {"govlean": {"command": "/full/path/to/govlean-mcp"}}}
+```
+
+`which govlean-mcp` prints the path. The place of the settings depends on the assistant.
+
+- **The server runs on your computer** and sends nothing out. Your assistant does see the facts, and may send them to the company that runs it.
+- **Look at the facts that the assistant entered.** With every question it must list the facts that it assumed, and the list comes back with the answer. But only the assistant knows what it assumed, and it can leave something out.
+- **A hosted server is coming soon**, for those who do not want to install anything. The facts will then go through that server. This one stays.
+
+## Install it
+
+The package is not on PyPI yet, so your computer builds it. You need Python 3.11 or later and [Lean](https://lean-lang.org/install/). Then, from the root of the repository:
+
+```
+pip install "./python[mcp]"             # without [mcp] if you do not need the server for AI assistants
+```
+
+A built package works only on the kind of system that built it. We tried it on a Mac with an Apple chip.
+
+To use a program that you built yourself, set `GOVLEAN_CHECK` to the path of `check`.

@@ -5,7 +5,7 @@ Three groups that do not depend on each other. Run one with `scripts/verify.sh u
 | Group | What it tests | Internet |
 |---|---|---|
 | `Unit/` | One rule at a time, in Lean: a lawful case, a broken one, both sides of each limit. They run while Lean builds, together with every proof. Also `lake test` | No |
-| `Integration/` | The programs as a user runs them: their printed output, the [question bank](../bank/README.md), the [trap cases and the questions that courts decided](../cases/README.md), and whether `SPEC.md` is up to date | No |
+| `Integration/` | The programs as a user runs them: their printed output, the [question bank](../bank/README.md), the [trap cases and the questions that courts decided](../cases/README.md), the [Python package](../python/README.md), its MCP server (needs `pip install "mcp>=2.4,<3"`, skipped without it), and whether `SPEC.md` is up to date | No |
 | `Statute/` | Every quote against the official text, word for word; whether our text is the version in the manifest; whether `COVERAGE.md` is up to date | Downloads about 1 MB the first time |
 
 GitHub runs them on every pull request, in two jobs: the first two groups together, and `Statute` alone. `Statute` can fail for a reason that has nothing to do with a change: the official site is down, or

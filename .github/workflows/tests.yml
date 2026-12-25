@@ -28,6 +28,11 @@ jobs:
           build: true
           build-args: GovLean Tests audit check compare corporate-questions
       - run: scripts/verify.sh unit
+      - name: Install the MCP library, for the tests of the MCP server
+        run: |
+          python3 -m venv "$RUNNER_TEMP/python"
+          "$RUNNER_TEMP/python/bin/pip" install "mcp>=2.4,<3"
+          echo "$RUNNER_TEMP/python/bin" >> "$GITHUB_PATH"
       - run: scripts/verify.sh integration
 
   # Apart from the rest: it downloads the statute, so it can fail when the official site is down or the law has changed.

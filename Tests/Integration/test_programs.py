@@ -1,5 +1,5 @@
 """The command-line programs print what they printed when their output was last reviewed (examples/)."""
-import subprocess, unittest
+import json, re, subprocess, unittest
 from questions import ROOT
 
 
@@ -19,6 +19,11 @@ class Programs(unittest.TestCase):
 
     def test_check(self):
         self.assert_prints(["check", "option-grant", "examples/grant.json"], "grant.txt")
+
+    def test_version(self):
+        printed = json.loads(subprocess.run([ROOT / ".lake/build/bin/check", "--version"], capture_output=True, text=True).stdout)
+        self.assertEqual(printed["govlean"], re.search(r'^version = "(.+)"', (ROOT / "lakefile.toml").read_text(), re.M)[1])
+        self.assertEqual({printed["enacted_as_of"]}, {s["enacted_as_of"] for s in json.loads((ROOT / "sources/manifest.json").read_text())})
 
     def test_spec_is_up_to_date(self):
         out = subprocess.run([ROOT / ".lake/build/bin/audit", "--spec"], cwd=ROOT, capture_output=True, text=True)

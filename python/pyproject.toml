@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling", "packaging"]
+build-backend = "hatchling.build"
+
+[project]
+name = "govlean"
+description = "Delaware corporate law as rules a computer can check"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dynamic = ["version"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.4,<3"]
+
+[project.scripts]
+govlean-mcp = "govlean.server:main"
+
+[tool.hatch.version]
+path = "../lakefile.toml"
+pattern = 'version = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.hooks.custom]
+
+[tool.hatch.build.targets.wheel]
+packages = ["govlean"]

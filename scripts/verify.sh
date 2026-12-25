@@ -9,7 +9,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-python_tests() { PYTHONPATH=scripts python3 -m unittest discover -s "Tests/$1"; }
+python_tests() { PYTHONPATH=scripts:python GOVLEAN_CHECK="$PWD/.lake/build/bin/check" python3 -m unittest discover -s "Tests/$1"; }
 
 unit() {
   lake build --wfail GovLean Tests      # every proof and every test of a rule; warnings fail

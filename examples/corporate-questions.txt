@@ -1,0 +1,185 @@
+Delaware corporate law only.
+YES means that every rule checked is met.
+
+1. Can I give our new VP 1%?
+
+   1% of the 9,000,000 shares issued or promised is 90,000 options. All three directors signed the grant on 2 March, at $0.50 a share.
+   → YES (17 rules checked)
+
+   The options are dated 2 February, like the offer letter. The board signed on 2 March.
+   → NO
+     Not met: The board resolution came before the grant.
+     §157(b): "Rights and options may be issued in 1 or more transactions, in the numbers, at the times and for the consideration as set forth in a resolution of the board of directors."
+
+   Nobody checked whether the investors have a veto in the charter.
+   → OPEN
+     To settle: Someone read the charter, and nothing in it stops the grant, such as a veto of the preferred stock.
+     §157(a): "Subject to any provisions in the certificate of incorporation"
+
+   1,950,000 shares are already promised, so only 50,000 are left.
+   → OPEN
+     To settle: Enough authorized shares are left to honor the options, or enough of the company's own shares if it delivers those. If not, more are needed before they are exercised.
+     §161: "issue or take subscriptions for additional shares of its capital stock up to the amount authorized in its certificate of incorporation"
+
+   Not covered: the size of your option plan, the 409A valuation, securities law.
+
+2. Can our CEO grant options without going back to the board each time?
+
+   The board let the CEO grant up to 500,000 options during 2026, at $0.50 or more. 100,000 are used. An engineer gets 40,000.
+   → YES (17 rules checked)
+
+   The CEO grants the 40,000 to themself.
+   → NO
+     Not met: The delegate did not grant options to itself. A grant to a member of the body that decides is left to counsel.
+     §157(c): "No such resolution shall permit a person or body to issue rights or options to such person or body."
+
+   The board's resolution sets no maximum number.
+   → NO
+     Not met: A delegating resolution itself fixes a share cap, a grant period, an exercise period and a minimum exercise price. The delegate does not set them (§157(d)).
+     §157(c): "provided that the resolution fixes (i) the maximum number of shares issuable upon exercise of the rights or options that may be issued pursuant to such resolution, (ii) a time period during which such rights or options, and a time period during which the shares issuable upon exercise thereof, may be issued, and (iii) the minimum consideration (if any) for which such rights or options may be issued and the minimum consideration for the shares issuable upon exercise thereof"
+
+   Proved for every company: no grant by a delegate to themself ever passes, whatever the numbers (delegate_never_grants_to_self).
+
+   Not covered: the limits in your option plan.
+
+3. One of our three directors is not answering. Can the other two approve something by email?
+
+   Two of the three directors sign by email.
+   → NO
+     Not met: Action without a meeting was permitted and every director in office consented.
+     §141(f): "may be taken without a meeting if all members of the board or committee, as the case may be, consent thereto in writing, or by electronic transmission"
+
+   The same two hold a meeting instead, and both vote yes.
+   → YES (6 rules checked)
+
+   Not covered: the notice that your bylaws ask for before a board meeting.
+
+4. My co-founder and I are the whole board, and we disagree. Can one of us decide?
+
+   Both attend. One votes yes, one votes no.
+   → NO
+     Not met: A majority of the directors present voted yes, and any greater vote required was reached.
+     §141(b): "The vote of the majority of the directors present at a meeting at which a quorum is present shall be the act of the board of directors"
+
+   One stays away. The other holds the meeting alone and votes yes.
+   → NO
+     Not met: A quorum was present at the meeting, counted against the total number of directors.
+     §141(b): "A majority of the total number of directors shall constitute a quorum for the transaction of business"
+
+   Proved for every company: a board split in half can pass nothing, whatever its size (even_split_board_deadlocks).
+
+   Not covered: a casting vote or tie-breaker in your charter, and asking a court to appoint a custodian.
+
+5. The other two directors quit. Can I act alone until we replace them?
+
+   One director is left on a board of three seats, and signs a board consent.
+   → NO
+     Not met: If the directors signed instead of meeting, enough of them are in office to form a quorum.
+     Applied Energetics v. Farley (Del. Ch. 2020) p. 28: "does not dispense with the basic requirement that the number of directors acting unanimously must be sufficient to constitute a quorum"
+
+   The same director uses the consent only to fill an empty seat.
+   → YES (3 rules checked)
+
+   With that seat filled, both directors sign.
+   → YES (6 rules checked)
+
+   Proved for every company: with half the seats or more empty and the usual quorum, a board can approve nothing by meeting or by consent, except filling seats (no_board_action_below_quorum).
+
+   Not covered: seats that an investor or a class of stock has the right to fill.
+
+6. Can I give an advisor shares for free?
+
+   20,000 shares with a par value of $0.0001, for nothing. The board signed.
+   → NO
+     Not met: The price is at least par value.
+     §153(a): "Shares of stock with par value may be issued for such consideration, having a value not less than the par value of the shares so issued"
+
+   The advisor pays par value: $2 in all.
+   → YES (15 rules checked)
+
+   Not covered: tax on shares sold below their value, securities law. Work already done can count as payment, if the board says so.
+
+7. We are running out of shares. I hold 55% of the votes. Can I authorize more by signing alone?
+
+   The board resolved first. I signed for 5,500,000 of 10,000,000 votes (8,000,000 common, 2,000,000 preferred) to add common stock, and we told the others.
+   → YES (23 rules checked)
+
+   We told nobody.
+   → NO
+     Not met: Prompt notice was given to holders who did not consent.
+     §228(e): "prompt notice of the taking of the action by consent shall be given to those stockholders or members as of the record date for the action by consent who have not consented"
+
+   The amendment adds preferred stock too, and no preferred holder signed.
+   → NO
+     Not met: Each class entitled to a separate vote approved by a majority of its outstanding votes.
+     §242(b)(2): "if the amendment would increase or decrease the aggregate number of authorized shares of such class, increase or decrease the par value of the shares of such class, or alter or change the powers, preferences, or special rights of the shares of such class so as to affect them adversely"
+
+   I signed before the board resolved.
+   → NO
+     Not met: The board acted first (before notice went out), then the stockholders, then the filing.
+     §242(b)(1): "either calling a special meeting of the stockholders entitled to vote in respect thereof for the consideration of such amendment or directing that the amendment proposed be considered at the next annual meeting of the stockholders"
+
+   Not covered: investor vetoes outside the charter. Not telling the others breaks the law, but the statute does not say that it undoes the vote.
+
+8. Can I vote my co-founder off the board?
+
+   I hold 60% of the votes and sign a consent. No cause given.
+   → YES (11 rules checked)
+
+   I hold exactly 50%.
+   → NO
+     Not met: A majority of all the votes entitled to elect directors was for removal. If one class elects this director, only its votes count for a removal without cause.
+     §141(k): "may be removed, with or without cause, by the holders of a majority of the shares then entitled to vote at an election of directors"
+
+   The seat belongs to a class of stock that my co-founder controls.
+   → NO
+     Not met: A majority of all the votes entitled to elect directors was for removal. If one class elects this director, only its votes count for a removal without cause.
+     §141(k): "may be removed, with or without cause, by the holders of a majority of the shares then entitled to vote at an election of directors"
+
+   The board has staggered terms.
+   → NO
+     Not met: If the board has staggered terms, there was cause, or the charter does not ask for it.
+     §141(k)(1): "Unless the certificate of incorporation otherwise provides, in the case of a corporation whose board is classified as provided in subsection (d) of this section, stockholders may effect such removal only for cause"
+
+   Proved for every company: half the votes are never enough, unless a class of stock elects that seat by itself (half_never_removes).
+
+   Not covered: a voting agreement that promises the seat. Losing the seat does not take away the job or the shares.
+
+9. We granted options last year and the board never approved them. Can we fix it?
+
+   The grant as it stands: 40,000 options given on 3 February 2025, first approved by the board on 2 March 2026.
+   → NO
+     Not met: The board resolution came before the grant.
+     §157(b): "Rights and options may be issued in 1 or more transactions, in the numbers, at the times and for the consideration as set forth in a resolution of the board of directors."
+
+   The board ratifies the old grant. Its resolution states the grant, its date, what went wrong and that it approves.
+   → YES (24 rules checked)
+
+   The resolution does not say what went wrong.
+   → NO
+     Not met: The resolutions state the act, its date, any putative shares, the failure, and approval.
+     §204(b)(1): "the board of directors of the corporation shall adopt resolutions stating:"
+
+   The mistake was a different one: shares issued beyond the authorized number. The stockholders were not asked.
+   → NO
+     Not met: If the act needed a stockholder vote, the ratification was put to one.
+     §204(c): "shall be submitted to stockholders for approval as provided in subsection (d) of this section, unless:"
+
+   Not covered: the notice of the ratification that must go to stockholders (§204(g)), the filing in Delaware that some cases need, tax.
+
+10. Can we sell the company if 60% of the stockholders agree?
+
+   A merger. The board approved the final agreement, then holders of 60% signed.
+   → YES (21 rules checked)
+
+   The charter also asks for a majority of the preferred, and 40% of it agreed.
+   → NO
+     Not met: Greater votes that the charter requires, overall or by class, and that were entered, were reached.
+     §102(b)(4): "Provisions requiring for any corporate action, the vote of a larger portion of the stock or of any class or series thereof"
+
+   The board approved a term sheet. The agreement was written afterwards, and the board never ratified it.
+   → NO
+     Not met: The agreement was final or substantially final when approved, or was ratified before the filing took effect.
+     §147: "may be approved by the board of directors in final form or in substantially final form"
+
+   Not covered: fairness and conflicts of interest, appraisal rights and notices to the other 40%, drag-along agreements.

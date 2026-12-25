@@ -1,0 +1,29 @@
+"""The command-line programs print what they printed when their output was last reviewed (examples/)."""
+import subprocess, unittest
+from questions import ROOT
+
+
+class Programs(unittest.TestCase):
+    maxDiff = None
+
+    def assert_prints(self, command, saved):
+        program, *arguments = command
+        out = subprocess.run([ROOT / ".lake/build/bin" / program, *arguments], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(out.stdout, (ROOT / "examples" / saved).read_text(), out.stderr)
+
+    def test_compare(self):
+        self.assert_prints(["compare", "examples/acme.json"], "acme.txt")
+
+    def test_corporate_questions(self):
+        self.assert_prints(["corporate-questions"], "corporate-questions.txt")
+
+    def test_check(self):
+        self.assert_prints(["check", "option-grant", "examples/grant.json"], "grant.txt")
+
+    def test_spec_is_up_to_date(self):
+        out = subprocess.run([ROOT / ".lake/build/bin/audit", "--spec"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

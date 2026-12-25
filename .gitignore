@@ -1,0 +1,14 @@
+/.lake/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Working notes and unfinished work, not ready to share
+/progress.md
+/.wip/
+/.claude/
+
+# Official statute text: do not commit (8 Del. C. § 397). Download locally with scripts/fetch_sources.py
+sources/raw/
+*.statute.pdf
+*.statute.html

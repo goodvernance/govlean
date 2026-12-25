@@ -1,0 +1,30 @@
+{
+  "company": "Acme (fictional)",
+  "charter": {
+    "yearly_elections": { "value": true, "quote": "All directors shall be elected at each annual meeting." },
+    "removal": {
+      "vote": "outstanding 1/2", "without_cause": true,
+      "quote": "Any director may be removed, with or without cause, by the holders of a majority of the outstanding shares."
+    },
+    "special_meetings": {
+      "board": true, "holders": "never",
+      "quote": "Special meetings may be called by the board of directors and by no other person."
+    },
+    "board_amends_bylaws": { "allowed": true, "quote": "The board may adopt, amend or repeal bylaws." }
+  },
+  "bylaws": {
+    "removal": {
+      "vote": "present 1/2", "without_cause": true,
+      "quote": "Any director may be removed by a majority of the shares present at a meeting."
+    },
+    "written_consent": { "allowed": false, "quote": "Stockholders may act only at a meeting." },
+    "board_amends_bylaws": {
+      "allowed": false, "yields": ["charter"],
+      "quote": "Unless the certificate provides otherwise, only stockholders may amend these bylaws."
+    },
+    "special_meetings": {
+      "holders": "1/10",
+      "quote": "Special meetings shall be called at the request of holders of one tenth of the shares."
+    }
+  }
+}

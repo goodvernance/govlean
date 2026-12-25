@@ -1,0 +1,23 @@
+{"rules_checked": 17,
+ "reasons":
+ [{"status": "not met",
+   "section": "157(b)",
+   "rule": "157b.board-first",
+   "requirement": "The board resolution came before the grant.",
+   "quote":
+   "Rights and options may be issued in 1 or more transactions, in the numbers, at the times and for the consideration as set forth in a resolution of the board of directors."}],
+ "not_given":
+ [{"read_as": null, "fact": "board.quorum"},
+  {"read_as": null, "fact": "board.greaterVote"},
+  {"read_as": null, "fact": "board.greaterVoteWhole"},
+  {"read_as": 0, "fact": "optionPrice"},
+  {"read_as": null, "fact": "treasury"},
+  {"read_as": null, "fact": "treasuryHeld"},
+  {"read_as": null, "fact": "recipientInBody"},
+  {"read_as": null, "fact": "authority.board.strike"},
+  {"read_as": null, "fact": "authority.board.exercise"},
+  {"read_as": null, "fact": "authority.board.optionPrice"}],
+ "meaning":
+ "The law does not allow this as described, or a required step is missing.",
+ "check": "option-grant",
+ "answer": "no"}

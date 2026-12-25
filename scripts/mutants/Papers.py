@@ -1,0 +1,17 @@
+[
+ ('372b.certificate', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .foreignMerger "372b.certificate"', 'contentRule .revival "372b.certificate"'),
+ ('242b1.certificate', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .charterAmendment "242b1.certificate"', 'contentRule .revival "242b1.certificate"'),
+ ('251c.certificate', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .mergerCertificate "251c.certificate"', 'contentRule .revival "251c.certificate"'),
+ ('252c.certificate', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .mixedMergerCertificate "252c.certificate"', 'contentRule .revival "252c.certificate"'),
+ ('251c.certified', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .mergerAgreement "251c.certified"', 'contentRule .revival "251c.certified"'),
+ ('253a.certificate', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .parentMerger "253a.certificate"', 'contentRule .revival "253a.certificate"'),
+ ('267a.certificate', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .parentEntityMerger "267a.certificate"', 'contentRule .revival "267a.certificate"'),
+ ('266c.contents', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .conversionAway "266c.contents"', 'contentRule .revival "266c.contents"'),
+ ('390b.contents', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .transferAbroad "390b.contents"', 'contentRule .revival "390b.contents"'),
+ ('274.contents', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .closingBeforeStart "274.contents"', 'contentRule .revival "274.contents"'),
+ ('103d.change-contents', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'contentRule .filedPaperChanged "103d.change-contents"', 'contentRule .revival "103d.change-contents"'),
+ ('228e.certificate', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'noteRule .writtenConsent "228e.certificate"', 'noteRule .noticeSkipped "228e.certificate"'),
+ ('230a.certificate', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'noteRule .noticeSkipped "230a.certificate"', 'noteRule .writtenConsent "230a.certificate"'),
+ ('388m.statement', 'left out', 'GovLean/US/DE/DGCL/Papers.lean', 'noteRule .inPlanOfArrival "388m.statement"', 'noteRule .noticeSkipped "388m.statement"'),
+ ('228e.certificate', 'nobody looks at whether the paper says so', 'GovLean/US/DE/DGCL/Papers.lean', '(Rule.attested id cite summary (·.saysNotes))', '(Rule.attested id cite summary (fun _ => some true))'),
+]

@@ -1,0 +1,24 @@
+name: Wrong answer
+description: GovLean said yes, no or open, and you think it should not have
+labels: [wrong answer]
+body:
+  - type: textarea
+    id: facts
+    attributes:
+      label: The facts
+      description: The JSON that you entered, with the name of the check, or the facts in words. Leave out names and confidential facts.
+    validations:
+      required: true
+  - type: textarea
+    id: answers
+    attributes:
+      label: The answer you got, and the answer you expected
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: The source
+      description: The section, the ruling, or the words that you read differently. If you are not sure, say so.
+    validations:
+      required: true

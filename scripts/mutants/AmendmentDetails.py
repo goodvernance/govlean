@@ -1,0 +1,20 @@
+[
+ # ---- §§241, 242: what an amendment says, and its reach
+ ("242a.lawful-content", "any clause will do", "GovLean/US/DE/DGCL/AmendmentDetails.lean", "(·.lawfulInNewCharter)", "(fun _ => some true)"),
+ ("242a.effecting-provisions", "the ratio may be missing", "GovLean/US/DE/DGCL/AmendmentDetails.lean", "| .change h => h |", "| .change _ => some true |"),
+ ("242b1.meeting-called", "the resolution need not call the meeting", "GovLean/US/DE/DGCL/AmendmentDetails.lean",
+  "| .meeting c => c |", "| .meeting _ => some true |"),
+ ("242b1.meeting-called", "asked although nobody meets", "GovLean/US/DE/DGCL/AmendmentDetails.lean", "| .noMeeting => some true", "| .noMeeting => none"),
+ ("242b2.floor", "the exact number outstanding is refused", "GovLean/US/DE/DGCL/AmendmentDetails.lean",
+  "c.outstanding ≤ c.newNumber", "c.outstanding < c.newNumber"),
+ ("242b2.floor", "any number is fine", "GovLean/US/DE/DGCL/AmendmentDetails.lean",
+  [("(fun a => ∀ c ∈ a.authorized, c.outstanding ≤ c.newNumber)", "(fun a => ∀ c ∈ a.authorized, c.outstanding ≤ c.newNumber + 1)"), ("c.withoutClassVote = true ∧ c.newNumber < c.outstanding", "c.withoutClassVote = true ∧ c.newNumber + 1 < c.outstanding")], None),
+ ("242b2.floor", "certain even after a class vote", "GovLean/US/DE/DGCL/AmendmentDetails.lean",
+  [("c.withoutClassVote = true ∧ c.newNumber < c.outstanding)", "c.newNumber < c.outstanding)"), ("⟨c, hc, _, h⟩", "⟨c, hc, h⟩")], None),
+ ("241b.reach", "harm is only a question", "GovLean/US/DE/DGCL/AmendmentDetails.lean",
+  [("(r.harmed = some true ∨ r.asOf < r.charterEffective)", "r.asOf < r.charterEffective"), ("      · rcases h2 with h2 | h2\n        · simp [h3] at h2\n        · simp only [Day.lt_def, Day.le_def] at *; omega", "      · simp only [Day.lt_def, Day.le_def] at *; omega")], None),
+ ("241b.reach", "the day of the filing is too early", "GovLean/US/DE/DGCL/AmendmentDetails.lean",
+  "(fun r => r.changeFiled ≤ r.asOf ∨", "(fun r => r.changeFiled < r.asOf ∨"),
+ ("241b.reach", "the first day of the charter is too early", "GovLean/US/DE/DGCL/AmendmentDetails.lean",
+  "r.harmed = some false ∧ r.charterEffective ≤ r.asOf", "r.harmed = some false ∧ r.charterEffective < r.asOf"),
+]

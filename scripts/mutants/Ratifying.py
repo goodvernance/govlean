@@ -1,0 +1,20 @@
+[
+ # ---- §204(h): what can be ratified, and from when
+ ("204h1.within-power", "nobody asks whether a corporation may do it", "GovLean/US/DE/DGCL/Ratifying.lean", "(·.withinPower)", "(fun _ => some true)"),
+ ("204h1.approval-failed", "a change of mind counts", "GovLean/US/DE/DGCL/Ratifying.lean", "(·.approvalFailed)", "(fun _ => some true)"),
+ ("composition", "ratifiable act: an act that never happened", "GovLean/US/DE/DGCL/Ratifying.lean", "actTaken := a.actTaken", "actTaken := some true"),
+ ("204h6.approved", "the day of the vote is too early", "GovLean/US/DE/DGCL/Ratifying.lean",
+  "∃ d ∈ r.approved.day?, d ≤ r.asOf", "∃ d ∈ r.approved.day?, d < r.asOf"),
+ ("204h6.approved", "the vote is not waited for", "GovLean/US/DE/DGCL/Ratifying.lean", "| .needed e => e", "| .needed _ => .on r.resolved"),
+ ("204h6.approved", "an unknown day of the vote is a certain no", "GovLean/US/DE/DGCL/Ratifying.lean", "d ≤ r.asOf)).dated (·.approved)", "d ≤ r.asOf))"),
+ ("204h6.chosen", "the day chosen is too early", "GovLean/US/DE/DGCL/Ratifying.lean", "∀ d ∈ r.chosen?, d ≤ r.asOf", "∀ d ∈ r.chosen?, d < r.asOf"),
+ ("204h6.chosen", "a later day in the resolutions is ignored", "GovLean/US/DE/DGCL/Ratifying.lean",
+  "∀ d ∈ r.chosen?, d ≤ r.asOf", "∀ d ∈ r.chosen?, d ≤ r.asOf ∨ True"),
+ ("204h6.certificate", "the day it takes effect is too early", "GovLean/US/DE/DGCL/Ratifying.lean",
+  [("∃ d ∈ c, d ≤ r.asOf) (fun r => ∃ c ∈ r.certificate?, ∃ d ∈ c, r.asOf < d)", "∃ d ∈ c, d < r.asOf) (fun r => ∃ c ∈ r.certificate?, ∃ d ∈ c, r.asOf < d)")], None),
+ ("204h.board-judgment", "no decision of the board is needed", "GovLean/US/DE/DGCL/Ratifying.lean",
+  "j.boardDecided = true ∧ j.courtDecidedOtherwise = false", "j.courtDecidedOtherwise = false"),
+ ("204h.board-judgment", "the court does not matter", "GovLean/US/DE/DGCL/Ratifying.lean",
+  "j.boardDecided = true ∧ j.courtDecidedOtherwise = false", "j.boardDecided = true"),
+ ("204h.no-fraud", "fraud does not matter", "GovLean/US/DE/DGCL/Ratifying.lean", "(·.fraud.map (!·))", "(fun _ => some true)"),
+]

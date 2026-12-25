@@ -1,0 +1,23 @@
+Acme (fictional): 4 conflicts (109b.lawful, 109b.charter).
+
+  A vote to remove a director for cause: of 1000 votes, 301 are for and 299 against, 400 are absent. Is the director removed?
+    statute: no
+    bylaws: yes
+
+  Can stockholders act by written consent, without a meeting?
+    statute: yes
+    bylaws: no
+
+  A vote to remove a director for cause: of 1000 votes, 301 are for and 299 against, 400 are absent. Is the director removed?
+    charter: no
+    bylaws: yes
+
+  Can holders of 100 votes out of 1000 have a special meeting called?
+    charter: no
+    bylaws: yes
+
+Avoided only because the lower text says that it gives way:
+
+  Can the board change the bylaws?
+    charter: yes
+    bylaws: no

@@ -1,0 +1,46 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # every Monday: has Delaware amended the statute?
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: # a new push stops the run of the previous one
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: Unit and integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0: installs Lean, builds, and keeps the build for the next run
+        with:
+          auto-config: false
+          build: true
+          build-args: GovLean Tests audit check compare corporate-questions
+      - run: scripts/verify.sh unit
+      - run: scripts/verify.sh integration
+
+  # Apart from the rest: it downloads the statute, so it can fail when the official site is down or the law has changed.
+  statute:
+    name: Quotes against the official text
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: false
+          build: true
+          build-args: audit
+          use-github-cache: false # the other job writes it, and both would use the same name
+      - run: scripts/verify.sh statute

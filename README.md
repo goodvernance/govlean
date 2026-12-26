@@ -36,7 +36,7 @@ Everybody who checks a corporate act reads the same law, and interprets it again
 - **Clear about what is missing.** If a fact is unknown, or the law leaves the point to a judge, the answer is "open".
 - **Verified in the open.** Each rule stands next to the sentence it comes from, so everybody can review it. When a rule is wrong, it is fixed once, for everybody, with a test.
 
-We want this to be a good base for others to build upon.
+**Our mission.** The team behind GovLean is building the open-source foundation for a world where software can automatically check any corporate decision against the law and the company's own governance rules.
 
 ## What you can do with it
 

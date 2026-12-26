@@ -48,13 +48,12 @@ We want this to be a good base for others to build upon.
 
 ## Install
 
-You need Python 3.11 or later. The package is not on PyPI yet, so for now your computer builds it, and that needs [Lean](https://lean-lang.org/install/). Then, in this folder:
-
 ```
-pip install "./python[mcp]"
+pip install "govlean[mcp]"
 ```
 
-We tried it on a Mac with an Apple chip. Linux should work, and we have not tested it. Windows is not supported yet.
+You need Python 3.11 or later, on a Mac with an Apple chip (macOS 15 or later) or on Linux with an Intel or AMD processor. Leave out `[mcp]` if you do not need the server for AI assistants.
+On another system you can [build it yourself](python/README.md#build-it-yourself).
 
 ## Use it from Python
 
@@ -136,7 +135,7 @@ Any other language: [facts go in as JSON, and the answer comes out as JSON](docs
 
 ## What comes next
 
-1. **Improve what is there.** More court rulings, checks for the common disputes that have none, and a package that installs without Lean. Rulings are where help matters most, and
+1. **Improve what is there.** More court rulings, and checks for the common disputes that have none. Rulings are where help matters most, and
    [there is a method for it](CONTRIBUTING.md#add-a-court-ruling).
 2. **More states.** The corporate law of other US states, beside Delaware.
 3. **A hosted MCP server** (coming soon), so that you can use GovLean from an AI assistant with nothing to install.

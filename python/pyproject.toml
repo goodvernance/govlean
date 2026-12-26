@@ -6,12 +6,25 @@ build-backend = "hatchling.build"
 name = "govlean"
 description = "Delaware corporate law as rules a computer can check"
 readme = "README.md"
-license = "Apache-2.0"
+license = "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND LGPL-3.0-or-later AND MIT" # GovLean AND the libraries that Lean links into the program
+authors = [{ name = "Mehdi Bennaceur" }]
+keywords = ["delaware", "corporate law", "legaltech", "mcp", "lean"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Legal Industry",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+]
 requires-python = ">=3.11"
 dynamic = ["version"]
 
 [project.optional-dependencies]
 mcp = ["mcp>=2.4,<3"]
+
+[project.urls]
+Repository = "https://github.com/goodvernance/govlean"
+Issues = "https://github.com/goodvernance/govlean/issues"
 
 [project.scripts]
 govlean-mcp = "govlean.server:main"

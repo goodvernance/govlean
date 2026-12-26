@@ -18,7 +18,8 @@ class BuildHook(BuildHookInterface):
             str(program): "govlean/bin/check",
             str(ROOT / "LICENSE"): "govlean/licenses/LICENSE",
             str(lean / "LICENSE"): "govlean/licenses/lean/LICENSE",
-            str(lean / "LICENSES"): "govlean/licenses/lean/LICENSES",  # GMP and the other libraries that Lean links
+            str(lean / "LICENSES"): "govlean/licenses/lean/LICENSES",  # GMP and others that Lean links
+            str(ROOT / "python/licenses"): "govlean/licenses/lean",  # what Lean links and does not list there
         }
         # The program works with any Python, but only on the kind of system that built it.
         build_data["tag"] = f"py3-none-{next(platform_tags())}"

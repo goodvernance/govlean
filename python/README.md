@@ -7,6 +7,16 @@ The rules are written in [Lean](https://lean-lang.org), and you do not need to k
 
 **This is not legal advice.** "Yes" means that the encoded rules are met, not that the act is safe.
 
+## Install
+
+```
+pip install "govlean[mcp]"              # without [mcp] if you do not need the server for AI assistants
+```
+
+You need Python 3.11 or later, on a Mac with an Apple chip (macOS 15 or later) or on Linux with an Intel or AMD processor.
+
+## Use it
+
 ```python
 import govlean
 
@@ -36,7 +46,7 @@ The facts stay on your computer: the package makes no network calls.
 ## Use it from an AI assistant
 
 The package contains a server for MCP (Model Context Protocol), the way AI assistants call outside tools. The assistant fills in the facts, GovLean applies the rules, and you can check both.
-It has three tools: `list_checks`, `get_form` and `check`. [Install the package](#install-it) with the option `mcp`, then add the server to the settings of your assistant:
+It has three tools: `list_checks`, `get_form` and `check`. [Install the package](#install) with the option `mcp`, then add the server to the settings of your assistant:
 
 ```json
 {"mcpServers": {"govlean": {"command": "/full/path/to/govlean-mcp"}}}
@@ -48,14 +58,18 @@ It has three tools: `list_checks`, `get_form` and `check`. [Install the package]
 - **Look at the facts that the assistant entered.** With every question it must list the facts that it assumed, and the list comes back with the answer. But only the assistant knows what it assumed, and it can leave something out.
 - **A hosted server is coming soon**, for those who do not want to install anything. The facts will then go through that server. This one stays.
 
-## Install it
+## Build it yourself
 
-The package is not on PyPI yet, so your computer builds it. You need Python 3.11 or later and [Lean](https://lean-lang.org/install/). Then, from the root of the repository:
+You need [Lean](https://lean-lang.org/install/). Then, from the root of [the repository](https://github.com/goodvernance/govlean):
 
 ```
-pip install "./python[mcp]"             # without [mcp] if you do not need the server for AI assistants
+pip install "./python[mcp]"
 ```
 
-A built package works only on the kind of system that built it. We tried it on a Mac with an Apple chip.
+A built package works only on the kind of system that built it.
 
 To use a program that you built yourself, set `GOVLEAN_CHECK` to the path of `check`.
+
+## Licence
+
+GovLean is under the Apache 2.0 licence. The program in the package also contains libraries that Lean links into it, each under its own licence: see `govlean/licenses` in the installed package.

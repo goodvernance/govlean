@@ -148,3 +148,14 @@ proves that the words exist, not that the rule understood them.
 - **Never `sorry`, never `native_decide`.** The build rejects both: they would let a proof pass without being checked.
 
 By contributing, you agree that your work is under the [Apache 2.0 licence](LICENSE), like the rest.
+
+## Release a version
+
+For maintainers.
+
+1. Set the version in `lakefile.toml` and in `Check.lean`. A test compares them. While it starts with 0, names of checks and facts can change in any `0.x.0`.
+2. Run `scripts/verify.sh` and all planted errors: `python3 scripts/mutate.py -j 7`, about an hour.
+3. Try it: on GitHub, **Actions → Release → Run workflow** builds the package, tests it without Lean and puts it on TestPyPI.
+4. `git tag v0.1.0`, then `git push origin v0.1.0`. The same steps then publish on PyPI and create the release on GitHub.
+
+PyPI and TestPyPI never accept the same version twice, not even after deleting it.

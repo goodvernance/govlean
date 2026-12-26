@@ -153,9 +153,9 @@ By contributing, you agree that your work is under the [Apache 2.0 licence](LICE
 
 For maintainers.
 
-1. Set the version in `lakefile.toml` and in `Check.lean`. A test compares them. While it starts with 0, names of checks and facts can change in any `0.x.0`.
+1. In a pull request, set the version in `lakefile.toml` and in `Check.lean`. A test compares them. While it starts with 0, names of checks and facts can change in any `0.x.0`.
 2. Run `scripts/verify.sh` and all planted errors: `python3 scripts/mutate.py -j 7`, about an hour.
 3. Try it: on GitHub, **Actions → Release → Run workflow** builds the package, tests it without Lean and puts it on TestPyPI.
-4. `git tag v0.1.0`, then `git push origin v0.1.0`. The same steps then publish on PyPI and create the release on GitHub.
+4. On `main`, after the merge: `git tag v0.1.0`, then `git push origin v0.1.0`. The same steps then publish on PyPI and create the release on GitHub.
 
 PyPI and TestPyPI never accept the same version twice, not even after deleting it.

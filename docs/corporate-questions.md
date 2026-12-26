@@ -1,6 +1,6 @@
 # Ten corporate questions, from startups and other companies
 
-`lake exe corporate-questions` answers all ten, for 31 sets of facts, in a few milliseconds once built. The full output is in
+With [Lean](https://lean-lang.org/install/) installed, `lake exe corporate-questions` answers all ten, for 31 sets of facts, in a few milliseconds once built. The full output is in
 [`examples/corporate-questions.txt`](../examples/corporate-questions.txt).
 
 | Question | Answer | What changes it |

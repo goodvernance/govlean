@@ -11,6 +11,8 @@ Three groups that do not depend on each other. Run one with `scripts/verify.sh u
 GitHub runs them on every pull request, in two jobs: the first two groups together, and `Statute` alone. `Statute` can fail for a reason that has nothing to do with a change: the official site is down, or
 Delaware amended the law. In the second case the rules of the sections it names need a review. It also runs every Monday, to notice an amendment early.
 
+A release also runs `scripts/test_wheel.sh`: it installs the built Python package on a machine without Lean, and asks it the questions of `bank/` and `cases/`.
+
 Where to add a test:
 
 - **A rule:** `Unit/<file of the rule>.lean`, and a wrong version of the rule in `scripts/mutants/`.

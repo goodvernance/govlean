@@ -1,6 +1,7 @@
 # Asking from another program
 
-Facts go in as JSON and the answer comes out as JSON, so any language can use the library. For Python there is [a package](../python/README.md), with a server for AI assistants.
+Facts go in as JSON and the answer comes out as JSON, so any language can use the library. For Python there is [a package](../python/README.md) that does not need Lean, with a server for AI assistants.
+The commands on this page need [Lean](https://lean-lang.org/install/).
 
 ```
 $ lake exe check option-grant examples/grant.json

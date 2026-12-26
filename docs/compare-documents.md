@@ -1,5 +1,7 @@
 # Comparing a charter, bylaws and the statute
 
+With [Lean](https://lean-lang.org/install/) installed:
+
 ```
 lake exe compare examples/acme.json
 ```

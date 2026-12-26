@@ -52,7 +52,7 @@ We want this to be a good base for others to build upon.
 pip install "govlean[mcp]"
 ```
 
-You need Python 3.11 or later, on a Mac with an Apple chip (macOS 15 or later) or on Linux with an Intel or AMD processor. Leave out `[mcp]` if you do not need the server for AI assistants.
+The package is [on PyPI](https://pypi.org/project/govlean/). You need Python 3.11 or later, on a Mac with an Apple chip (macOS 15 or later) or on Linux with an Intel or AMD processor. Leave out `[mcp]` if you do not need the server for AI assistants.
 On another system you can [build it yourself](python/README.md#build-it-yourself).
 
 ## Use it from Python

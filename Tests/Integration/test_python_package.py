@@ -1,5 +1,5 @@
 """The Python package gives the program's answers, unchanged."""
-import datetime, json, os, subprocess, unittest
+import datetime, html, json, os, re, subprocess, sys, unittest
 from dataclasses import asdict
 from unittest import mock
 import govlean
@@ -49,6 +49,13 @@ class PythonPackage(unittest.TestCase):
     def test_an_answer_is_not_a_truth_value(self):
         with self.assertRaises(TypeError):
             bool(govlean.check("option-grant", GRANT))
+
+    def test_the_example_and_its_picture(self):
+        printed = (ROOT / "examples/board_approval.txt").read_text()
+        out = subprocess.run([sys.executable, ROOT / "examples/board_approval.py"], capture_output=True, encoding="utf-8")
+        self.assertEqual(out.stdout, printed, out.stderr)
+        picture = " ".join(html.unescape(re.sub("<[^>]+>", " ", (ROOT / "docs/images/board-approval.svg").read_text())).split())
+        self.assertIn(" ".join(printed.split()), picture)
 
     def test_program_not_found(self):
         with mock.patch.dict(os.environ, {"GOVLEAN_CHECK": "/nowhere"}), self.assertRaisesRegex(RuntimeError, "lake build check"):

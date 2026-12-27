@@ -1,6 +1,6 @@
 # GovLean for Python
 
-Delaware corporate law, codified as rules that a computer can check. You enter the facts of a corporate act, and GovLean answers **yes**, **no** or **open**, with the words of the law behind it.
+Delaware corporate law, as code. You enter the facts of a corporate act, and GovLean answers **yes**, **no** or **open**, with the words of the law behind it.
 The rules are written in [Lean](https://lean-lang.org), and you do not need to know it.
 
 **Work in progress.** Names of checks and fields can still change, and some rules are missing or wrong.
@@ -21,13 +21,16 @@ You need Python 3.11 or later, on a Mac with an Apple chip (macOS 15 or later) o
 import govlean
 
 govlean.checks()                    # {"option-grant": "Option grants", ...}: the 355 checks
-govlean.form("option-grant")        # the facts it needs, as a JSON Schema, and the rules it applies
+govlean.form("board-act")           # the facts that this check needs, as a JSON Schema, and the rules it applies
 
-answer = govlean.check("name-hold", {
-    "reserved": "2026-01-01", "neededOn": "2026-06-01", "applicant": "founder", "applicationComplete": True,
-    "renewedBySameApplicant": True, "usedBy": "applicant", "cancelled": "never",
+# Two of the three directors signed by email. Did the board approve?
+answer = govlean.check("board-act", {
+    "total": 3,                                  # the board has three seats
+    "inOffice": 3,                               # all three are filled
+    "consentRestricted": False,                  # the charter and bylaws do not limit approval without a meeting
+    "form": {"writtenConsent": {"signed": 2}},   # there was no meeting: two directors signed
 })
-answer.answer                       # "yes", "no" or "open"; for a duty "met", "missed" or "open"
+answer.answer                       # "no". It can be "yes", "no" or "open"; for a duty "met", "missed" or "open"
 for reason in answer.reasons:       # the rules that are not met or still open
     print(reason.status, reason.requirement, reason.section or reason.ruling, reason.quote)
 answer.not_given                    # the facts you left out, and what the rules read instead

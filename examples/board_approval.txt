@@ -1,0 +1,12 @@
+Two of our three directors said yes. Did the board approve?
+
+They signed by email.
+  NO    §141(f): "may be taken without a meeting if all members
+        of the board or committee, as the case may be, consent
+        thereto in writing, or by electronic transmission"
+
+They signed by email. Perhaps the third director did too.
+  OPEN  If 2 signed: no. If 3 signed: yes.
+
+They held a meeting, and both voted yes.
+  YES   6 rules checked, all met

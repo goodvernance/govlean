@@ -1,4 +1,4 @@
-"""Delaware corporate law as rules a computer can check.
+"""Delaware corporate law, as code.
 
 The rules are in the program `check`, written in Lean. This module hands it the facts and reads the answer; it knows nothing about the law.
 """

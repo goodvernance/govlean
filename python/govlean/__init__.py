@@ -24,6 +24,7 @@ class Reason:
     quote: str
     section: str | None = None  # a rule comes from the statute (section) or from a court (ruling)
     ruling: str | None = None
+    needs: tuple[str, ...] = ()  # for an open point: the facts entered as "unknown" that the rule uses
 
 
 @dataclass(frozen=True)
@@ -85,7 +86,7 @@ def _answer(reply: dict[str, Any]) -> Answer | FactsError:
     if "error" in reply:
         return FactsError(reply["error"])
     return Answer(**reply | {
-        "reasons": tuple(Reason(**r) for r in reply["reasons"]),
+        "reasons": tuple(Reason(**r | {"needs": tuple(r.get("needs", ()))}) for r in reply["reasons"]),
         "not_given": tuple(NotGiven(**n) for n in reply["not_given"]),
         "versions": tuple(reply.get("versions", ()))})
 

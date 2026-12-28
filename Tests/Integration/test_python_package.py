@@ -33,6 +33,10 @@ class PythonPackage(unittest.TestCase):
         day = datetime.date.fromisoformat(GRANT["grantedOn"])
         self.assertEqual(govlean.check("option-grant", GRANT | {"grantedOn": day}), govlean.check("option-grant", GRANT))
 
+    def test_an_unknown_fact(self):
+        answer = govlean.check("option-grant", GRANT | {"grantedOn": GRANT["resolved"], "alreadyIssued": "unknown"})
+        self.assertEqual((answer.answer, [r.needs for r in answer.reasons]), ("open", [("alreadyIssued",)]))
+
     def test_refused_facts(self):
         for name, facts, says in ("option-grant", GRANT | {"colour": 1}, "unknown field"), ("option-grant", {}, "missing"), ("nope", {}, "no check called"):
             with self.subTest(says), self.assertRaisesRegex(govlean.FactsError, says):

@@ -162,11 +162,13 @@ facts["form"] = {"meeting": {"present": 2, "yes": 2}}                      # two
 govlean.check("board-act", facts).answer                                   # "yes"
 ```
 
-If you do not know a fact, give the values that it can have. Here, two or three directors signed:
+If nobody knows a fact, enter `"unknown"`. This works for every fact. The answer stays firm only if it is the same for every value:
 
 ```python
-facts["form"] = {"writtenConsent": {"signed": {"one_of": [2, 3]}}}
-govlean.check("board-act", facts).answer                                   # "open"
+facts["form"] = {"writtenConsent": {"signed": "unknown"}}
+answer = govlean.check("board-act", facts)
+answer.answer                 # "open"
+answer.reasons[0].needs       # ("form.writtenConsent.signed",): what you still have to find out
 ```
 
 You do not have to guess these names. `govlean.checks()` lists the checks, and `govlean.form("board-act")` lists the facts that one of them needs, with what each means. [More about the Python package](python/README.md).
@@ -180,7 +182,7 @@ Any other language: [facts go in as JSON, and the answer comes out as JSON](docs
 | Question | Answer |
 |---|---|
 | **Coverage**: how much of the statute is there? | 163 of its 204 sections have something to check. All 163 have rules, and we judge each to be mostly covered. [`COVERAGE.md`](COVERAGE.md) lists what is left out, section by section. |
-| **Soundness**: does the program apply its rules correctly? | Yes, and this is mathematically proved. It never says "yes" when an encoded rule is broken, and never "no" when all are met. |
+| **Soundness**: does the program apply its rules correctly? | Yes, and this is mathematically proved. It never says "yes" when an encoded rule is broken, and never "no" when all are met. If a fact is unknown, a "yes" or a "no" holds whatever that fact is. |
 | **Faithfulness**: does each rule say what the law says? | No machine can prove this. We compare every quote with the official text, and AI readers compared the rules with the statute. They can miss things, so expect that some rules are still wrong. [`SPEC.md`](SPEC.md) puts each rule next to its quote, so that you can check for yourself. |
 | **Accuracy**: is it right on questions that it never saw? | On 67 questions from court decisions of 2026: 49 right, 13 without a check, 3 open, 2 wrong. These are disputes that reached a judge, not everyday questions. |
 

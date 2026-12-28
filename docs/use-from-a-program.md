@@ -25,9 +25,19 @@ $ lake exe check option-grant examples/grant.json
 
 A reason that comes from a [court ruling](rulings.md) has the field `ruling` in place of `section`.
 
-The answer is `yes`, `no` or `open`. For a duty it is `met`, `missed` or `open`. A yes/no fact you do not know is `null` where the form allows it: the answer is then
-`open` if it turns on that fact. For most other facts `null` means "there is none", such as no par value; the form says what each fact means. A thing that never happened is not the same as one that nobody knows about: where the form asks when something happened, write the day,
-`"never"` or `null`. An unknown field or a missing required fact is an error, never a guess.
+The answer is `yes`, `no` or `open`. For a duty it is `met`, `missed` or `open`. An unknown field or a missing required fact is an error, never a guess.
+
+If nobody knows a fact, enter `"unknown"` in its place, whatever the fact is: a yes/no, a number, a day, a name, a list or a whole record. The answer is then firm only if it is the same for every value.
+If not, it is `open`, and each open point names in `needs` the unknown facts that it depends on:
+
+```
+{"answer": "open",
+ "reasons": [{"rule": "157.enough-shares", "status": "to settle", "needs": ["alreadyIssued"], ...}]}
+```
+
+A yes/no fact is tried both ways. For any other fact, the program knows which rules use it, and leaves only those open. [This is proved](testing.md), so the worst case is an `open` too many.
+
+`null` is not the same: it usually means "there is none", such as no par value. The form says what each fact means. A thing that never happened is not unknown either: where the form asks when something happened, write the day or `"never"`.
 
 If you know a fact only in part, give the values it can have, anywhere in the form: `{"one_of": [1, 2]}`, `{"one_of": [true, false]}`, or for days and whole numbers
 `{"one_of": {"from": "2026-05-01", "to": "2026-05-07"}}`. The program tries every combination (up to 1,000). If all give the same answer, that is the answer. If not, it is `open`, and

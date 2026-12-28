@@ -28,6 +28,11 @@ class McpServer(unittest.TestCase):
         got = json.loads(self.call("check", name="option-grant", facts=GRANT, assumed=["board.total"]).content[0].text)
         self.assertEqual(got, {"assumed": ["board.total"]} | json.loads(json.dumps(asdict(govlean.check("option-grant", GRANT)))))
 
+    def test_an_unknown_fact_is_named(self):
+        facts = GRANT | {"grantedOn": GRANT["resolved"], "alreadyIssued": "unknown"}
+        got = json.loads(self.call("check", name="option-grant", facts=facts, assumed=[]).content[0].text)
+        self.assertEqual((got["answer"], [r["needs"] for r in got["reasons"]]), ("open", [["alreadyIssued"]]))
+
     def test_assumptions_must_be_stated(self):
         self.assertTrue(self.call("check", name="option-grant", facts=GRANT).is_error)
 

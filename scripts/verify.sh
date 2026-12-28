@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 python_tests() { PYTHONPATH=scripts:python GOVLEAN_CHECK="$PWD/.lake/build/bin/check" python3 -m unittest discover -s "Tests/$1"; }
 
 unit() {
-  lake build --wfail GovLean Tests      # every proof and every test of a rule; warnings fail
+  lake build --wfail GovLean GovLean.Checks Tests   # every proof and every test of a rule; warnings fail
   lake env lean scripts/Axioms.lean     # no sorry, no native_decide, standard axioms only
 }
 

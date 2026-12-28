@@ -36,8 +36,9 @@ for reason in answer.reasons:       # the rules that are not met or still open
 answer.not_given                    # the facts you left out, and what the rules read instead
 ```
 
-- **A yes/no fact that you do not know**, or a day that can also be `"never"`, is `None`. The answer is then "open" if it turns on that fact. Never guess.
-- **For most other facts `None` means "there is none"**, such as no par value. The form says what each fact means. If you do not know, enter `{"one_of": [None, 1]}` with the values it can have.
+- **A fact that nobody knows** is `"unknown"`, whatever the fact is: a yes/no, a number, a day, a name, a list or a whole record. The answer is then firm only if it is the same for every value. If not, it is "open",
+  and `reason.needs` names the unknown facts that the open point depends on. Never guess.
+- **`None` usually means "there is none"**, such as no par value. The form says what each fact means.
 - **A fact that you know in part** is `{"one_of": [1, 2]}`, or `{"one_of": {"from": "2026-05-01", "to": "2026-05-07"}}`. `answer.versions` then shows which values lead to which answer.
 - **A day** is a `datetime.date` or `"2026-05-01"`.
 - **Facts that the form does not accept** raise `govlean.FactsError`, which says what is wrong.

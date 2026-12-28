@@ -12,7 +12,7 @@ open Lean GovLean
 def usage : String := "usage: lake exe check NAME FACTS.json | --list | --form NAME | --forms | --lines FILE.jsonl | --version"
 
 /-- `Tests/Integration/test_programs.py` compares it with `lakefile.toml` and `sources/manifest.json`. -/
-def version : Json := Json.mkObj [("govlean", "0.1.0"), ("law", "Delaware General Corporation Law (8 Del. C. ch. 1)"), ("enacted_as_of", "2026-10-01")]
+def version : Json := Json.mkObj [("govlean", "0.2.0"), ("law", "Delaware General Corporation Law (8 Del. C. ch. 1)"), ("enacted_as_of", "2026-10-01")]
 
 def read (path : String) : IO String := do
   if path = "-" then (← IO.getStdin).readToEnd else IO.FS.readFile path
@@ -30,7 +30,7 @@ def line (s : String) : Json := Id.run do
 
 def about (c : Check) : Json := Json.mkObj
   [("name", c.name), ("title", c.title), ("rules", toJson (c.rules.map (·.id))), ("answers", toJson [c.kind.words.1, c.kind.words.2, "open"]), ("no_means", c.kind.noMeans), ("facts", c.form.schema),
-   ("if_not_sure", "Any fact can be {\"one_of\": [value, value]}, or {\"one_of\": {\"from\": ..., \"to\": ...}} for days and whole numbers. The answer is open if it depends on which value is true.")]
+   ("if_not_sure", "If nobody knows a fact, enter \"unknown\" in its place, whatever the fact is. The answer is then firm only if it is the same for every value; if not, it is open, and `needs` names the unknown facts. If the fact is known in part, enter {\"one_of\": [value, value]}, or {\"one_of\": {\"from\": ..., \"to\": ...}} for days and whole numbers. The answer is open if it depends on which value is true.")]
 
 def main (args : List String) : IO UInt32 := do
   match args with

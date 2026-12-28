@@ -13,6 +13,7 @@ structure and its comments, so it cannot drift from the code. Nothing about the 
 - `form% A` is the description of `A`.
 - `prepare` compares some JSON with a description: it fills in the default values and refuses unknown or missing fields.
 - `spread` turns facts that are known only in part (`{"one_of": [...]}`) into every version they allow.
+- `Form.expand` deals with the facts that nobody knows (`"unknown"`).
 - `Form.leftBlank` lists the optional facts that were not given, so that an answer can say what it rests on.
 -/
 
@@ -195,7 +196,7 @@ def Ty.words : Ty → String
   | .bool => "true or false"
   | .text => "text"
   | .date => "a date like \"2026-03-02\""
-  | .event => "a date like \"2026-03-02\", \"never\", or null if nobody knows"
+  | .event => "a date like \"2026-03-02\", \"never\", or \"unknown\""
   | .fraction => "a fraction like \"more than 1/2\" or \"at least 2/3\""
   | .opt t => s!"{t.words}, or null"
   | .list t => s!"a list, each {t.words}"
@@ -216,7 +217,7 @@ partial def prepare (form : Form) (path : String) (t : Ty) (j : Json) : Except S
   match t with
   | .nat => match j.getNat? with | .ok _ => return j | _ => throw expected
   | .int => match j.getInt? with | .ok _ => return j | _ => throw expected
-  | .bool => match j.getBool? with | .ok _ => return j | _ => throw s!"{expected}; if nobody knows, enter \{\"one_of\": [true, false]}"
+  | .bool => match j.getBool? with | .ok _ => return j | _ => throw s!"{expected}; if nobody knows, enter \"unknown\""
   | .text => match j.getStr? with | .ok _ => return j | _ => throw expected
   | .date => match j.getStr? with
     | .ok s => match parseDay s with | .ok _ => return j | .error e => throw s!"{path}: {e}"
@@ -270,7 +271,7 @@ partial def prepareFields (form : Form) (path : String) (fields : List Field) (j
       | none, some d, _ => return (f.name, ← Json.parse d)
       | none, none, t =>
         if t.mayBeNull then pure Json.null
-        else throw s!"{path}: \"{f.name}\" is missing ({if f.doc.isEmpty then f.ty.words else f.doc})"
+        else throw s!"{path}: \"{f.name}\" is missing ({if f.doc.isEmpty then f.ty.words else f.doc}); if nobody knows, enter \"unknown\""
     return (f.name, ← prepare form s!"{path}.{f.name}" f.ty v)
   return Json.mkObj out
 end
@@ -344,23 +345,34 @@ partial def spread (path : String) (j : Json) : Except String (List Version) := 
       return all.map fun (u, fs) => (u, .arr (fs.map (·.2)).toArray)
     | j => return [([], j)]
 
-/-! ## Facts left blank -/
+/-! ## Facts left blank, and facts that nobody knows -/
 
-/-- An optional fact that was left out or entered as null. -/
+/-- An optional fact that was left out or entered as null, or any fact entered as `"unknown"`. -/
 structure Blank where
   path : String
   doc : String
-  /-- What the rules read instead. -/
+  ty : Ty
+  /-- What the rules read instead. For an unknown fact: `"unknown"`. -/
   readAs : Json
-  /-- For a fact that is true or false. -/
-  isBool : Bool
+  isUnknown : Bool := false
   /-- The same facts with this one filled in. -/
   fill : Json → Json
 
+def Blank.isBool (b : Blank) : Bool := b.ty matches .bool | .opt .bool
+
+/-- `"unknown"`, unless the type has a case of that name: the rules then say themselves what it means. -/
+def Form.isUnknown (form : Form) (t : Ty) (j : Json) : Bool :=
+  let hasCase (n : String) := match form.shapes.lookup n with
+    | some (.choice _ cases) => cases.any (·.name = "unknown")
+    | _ => false
+  (j matches .str "unknown") && !(match t with | .ref n | .opt (.ref n) => hasCase n | _ => false)
+
 mutual
-/-- The facts left blank in JSON that `prepare` accepts. `put` places a new value where `j` stands. -/
+/-- The facts left blank or unknown, in JSON that `prepare` accepts otherwise. `put` places a new value where `j` stands. -/
 partial def blanks (form : Form) (path : String) (t : Ty) (j : Json) (put : Json → Json) : List Blank :=
-  if (oneOf? j).isSome then [] else match t, j with
+  if (oneOf? j).isSome then []
+  else if form.isUnknown t j then [{ path, doc := "", ty := t, readAs := j, isUnknown := true, fill := put }]
+  else match t, j with
   | .opt t, j => if j.isNull then [] else blanks form path t j put
   | .list t, .arr a => a.toList.zipIdx.flatMap fun (x, i) =>
       blanks form s!"{path}[{i + 1}]" t x fun y => put (.arr (a.set! i y))
@@ -374,7 +386,10 @@ partial def blanks (form : Form) (path : String) (t : Ty) (j : Json) (put : Json
           let put := fun x => put (Json.mkObj [(k, x)])
           match c.single? with
           | some f => blanks form s!"{path}.{k}" f.ty v put
-          | none => blankFields form s!"{path}.{k}" c.fields v put
+          | none =>
+            -- "A written consent, and nobody knows more": each of its facts is unknown.
+            let v := if v matches .str "unknown" then Json.mkObj (c.fields.map (·.name, v)) else v
+            blankFields form s!"{path}.{k}" c.fields v put
         | none => []
       | _ => []
     | _, _ => []
@@ -383,7 +398,7 @@ partial def blankFields (form : Form) (path : String) (fields : List Field) (j :
   fields.flatMap fun f =>
     let here := if path.isEmpty then f.name else s!"{path}.{f.name}"
     let fill := fun x => put (j.setObjVal! f.name x)
-    let blank := fun readAs => [{ path := here, doc := f.doc, readAs, isBool := f.ty matches .bool | .opt .bool, fill : Blank }]
+    let blank := fun readAs => [{ path := here, doc := f.doc, ty := f.ty, readAs, fill : Blank }]
     match (j.getObjVal? f.name).toOption with
     | none => blank ((f.default.bind fun d => (Json.parse d).toOption).getD .null)
     | some .null => blank .null
@@ -391,7 +406,47 @@ partial def blankFields (form : Form) (path : String) (fields : List Field) (j :
 end
 
 /-- The facts left blank, for a form that `Form.read` accepts. -/
-def Form.leftBlank (form : Form) (j : Json) : List Blank := blanks form "" (.ref form.root) j id
+def Form.leftBlank (form : Form) (j : Json) : List Blank := (blanks form "" (.ref form.root) j id).filter (!·.isUnknown)
+
+/-- The facts entered as `"unknown"`. -/
+def Form.unknown (form : Form) (j : Json) : List Blank := (blanks form "" (.ref form.root) j id).filter (·.isUnknown)
+
+/-- Some value of the type. It stands in for an unknown fact, and only rules that ignore the fact may answer. -/
+partial def Form.someValue (form : Form) : Ty → Json
+  | .nat | .int => (0 : Nat)
+  | .bool => false
+  | .text => ""
+  | .date => "2000-01-01"
+  | .event | .opt _ => .null
+  | .fraction => "more than 1/2"
+  | .list _ => .arr #[]
+  | .pair a b => .arr #[form.someValue a, form.someValue b]
+  | .ref n =>
+    let values (fields : List Field) := Json.mkObj (fields.map fun f => (f.name, form.someValue f.ty))
+    match form.shapes.lookup n with
+    | some (.record _ fields) => values fields
+    | some (.choice _ (c :: _)) =>
+      if c.fields.isEmpty then c.name else Json.mkObj [(c.name, match c.single? with | some f => form.someValue f.ty | none => values c.fields)]
+    | _ => .null
+
+/-- Facts without `"unknown"`, ready for the rules. -/
+structure Filled where
+  /-- The yes/no facts tried both ways, and the value in this version. -/
+  tried : List (String × Json) := []
+  /-- The other unknown facts. The value that stands there means nothing. -/
+  hidden : List String := []
+  facts : Json
+
+/-- Replace each `"unknown"`. A yes/no fact is tried with every value, in at most `room` versions. Any other fact, or a yes/no fact for which
+there is no room, is hidden. -/
+partial def Form.expand (form : Form) (room : Nat) (j : Json) : List Filled :=
+  match form.unknown j with
+  | [] => [{ facts := j }]
+  | b :: _ =>
+    let values : List Json := match b.ty with | .bool => [true, false] | .opt .bool => [.null, true, false] | _ => []
+    if values.isEmpty || room < values.length then
+      (form.expand room (b.fill (form.someValue b.ty))).map fun f => { f with hidden := b.path :: f.hidden }
+    else values.flatMap fun v => (form.expand (room / values.length) (b.fill v)).map fun f => { f with tried := (b.path, v) :: f.tried }
 
 /-! ## JSON Schema -/
 

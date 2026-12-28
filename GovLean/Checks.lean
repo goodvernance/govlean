@@ -1,4 +1,4 @@
-import GovLean.Json
+import GovLean.Unknown
 import GovLean.Registry
 
 /-!
@@ -46,15 +46,32 @@ structure Check where
   kind : Kind
   rules : List Entry
   form : Form
-  run : Json → Except String Verdict
+  /-- The places in the facts, and for each rule which of them it ignores: see `Trace`. -/
+  places : List String
+  ignored : List (List Bool)
+  /-- The answer when the facts at these paths are unknown. -/
+  run : (unknown : List String) → Json → Except String Verdict
 
-def Check.of {α : Type} [FromJson α] (name title : String) (kind : Kind) (rs : List (Rule α)) (form : Form) : Check where
+/-- The place that holds the fact at this path. A fact inside a list belongs to the place of the list. Without a place the index is too large, and
+every rule counts as using the fact. -/
+def placeOf (places : List String) (path : String) : Nat :=
+  let holds := places.zipIdx.filter fun (p, _) => p = path || path.startsWith (p ++ ".") || path.startsWith (p ++ "[")
+  (holds.foldl (fun best (p, i) => if best.1 ≤ p.length then (p.length, i) else best) (0, places.length)).2
+
+#guard placeOf ["board", "board.total", "boards"] "board.total" = 1
+#guard placeOf ["classes", "poll"] "classes[2].poll.yes" = 0
+#guard placeOf ["classes", "poll"] "quorum" = 2  -- no such place
+
+def Check.of {α : Type} [FromJson α] (name title : String) (kind : Kind) (rs : List (Rule α)) (form : Form)
+    (trace : Trace rs := by trace_rules) : Check where
   name := name
   title := title
   kind := kind
   rules := rs.map Rule.entry
   form := form
-  run j := do return check rs (← form.read j)
+  places := trace.names
+  ignored := trace.ignored
+  run unknown j := do return check (blur (unknown.map (placeOf trace.names)) rs trace.ignored) (← form.read j)
 
 json_forms
   BoardAct CommitteeAct Issuance OptionGrant Meeting MeetingSetup OrdinaryVote Consent ConsentVotes MemberConsent ConsentElection VacancyFill Election
@@ -104,6 +121,9 @@ json_forms
   MemberVote MemberProxy MemberRecordDate MemberElection MissedMemberElection MemberElectionSuit OrderedMemberElection
   MemberStanding MembershipSetup
   Documents CreditorSuit CostsOfClaiming
+
+-- `trace_rules` looks at every rule and every fact of a check, and each list below has dozens of checks.
+set_option maxHeartbeats 2000000
 
 def coreChecks : List Check := [
   .of "board-act" "Board action" .act boardRules (form% BoardAct),
@@ -483,15 +503,17 @@ def Check.word (c : Check) : Verdict → String
   | .defective _ => c.kind.words.2
   | .deferToCounsel _ => "open"
 
-/-- The answer as JSON. -/
-def Check.answer (c : Check) (v : Verdict) : Json :=
+/-- The answer as JSON. Each open point names the unknown facts that its rule uses. -/
+def Check.answer (c : Check) (unknown : List String) (v : Verdict) : Json :=
   let (ids, status) := match v with
     | .valid => ([], "")
     | .defective ids => (ids, "not met")
     | .deferToCounsel ids => (ids, "to settle")
   let source (c : Cite) : String × Json := if c.isRuling then ("ruling", c.label) else ("section", s!"{c.sec}{c.para}")
-  let reasons := (c.rules.filter (fun e => ids.contains e.id)).map fun e => Json.mkObj
-    [("rule", e.id), ("status", status), ("requirement", e.summary), source e.cite, ("quote", e.cite.quote)]
+  let reasons := ((c.rules.zip c.ignored).filter (fun (e, _) => ids.contains e.id)).map fun (e, ignored) =>
+    let needs := if status = "to settle" then unknown.filter fun path => !ignoresAll ignored [placeOf c.places path] else []
+    Json.mkObj <| [("rule", (e.id : Json)), ("status", status), ("requirement", e.summary), source e.cite, ("quote", e.cite.quote)] ++
+      if needs.isEmpty then [] else [("needs", toJson needs)]
   Json.mkObj <| [("check", (c.name : Json)), ("answer", c.word v), ("rules_checked", c.rules.length), ("reasons", .arr reasons.toArray)] ++
     match v with
     | .defective _ => [("meaning", c.kind.noMeans)]
@@ -502,9 +524,15 @@ def Check.answer (c : Check) (v : Verdict) : Json :=
 def Check.joint (c : Check) (vs : List Verdict) : String :=
   match (vs.map c.word).eraseDups with | [w] => w | _ => "open"
 
-/-- Run facts that may contain `one_of`: every version with its verdict. -/
+/-- Run facts that may contain `one_of` or `"unknown"`: every version with its verdict. At most 1,000, and 100 for the unknown facts. -/
 def Check.runAll (c : Check) (facts : Json) : Except String (List (List (String × Json) × Verdict)) := do
-  (← spread "" facts).mapM fun (used, j) => return (used, ← c.run j)
+  let versions ← spread "" facts
+  versions.flatMapM fun (used, j) => (c.form.expand (min 100 (1000 / versions.length)) j).mapM fun f =>
+    return (used ++ f.tried, ← c.run f.hidden f.facts)
+
+/-- The paths of the unknown facts. -/
+def Check.unknown (c : Check) (facts : Json) : Except String (List String) := do
+  return ((← spread "" facts).flatMap fun (_, j) => (c.form.unknown j).map (·.path)).eraseDups
 
 /-- The optional facts that were left blank and what the rules read instead. Each one that is true or false is tried both ways, alone:
 if the answer would change, that is said too. The effect of a missing number or date is not tried. -/
@@ -518,12 +546,13 @@ def Check.notGiven (c : Check) (facts : Json) (word : String) : List Json :=
 
 /-- The answer for facts known only in part. If every version gives the same answer, that is the answer. If not, it is open, and the
 rules listed are those that some version does not meet. -/
-def Check.answerAll (c : Check) (all : List (List (String × Json) × Verdict)) : Json :=
+def Check.answerAll (c : Check) (unknown : List String) (all : List (List (String × Json) × Verdict)) : Json :=
   let words := (all.map (c.word ·.2)).eraseDups
   let open_ := all.flatMap fun (_, v) => match v with | .valid => [] | .defective ids | .deferToCounsel ids => ids
   let base := match words, all with
-    | [_], (_, v) :: _ => c.answer v
-    | _, _ => (c.answer (.deferToCounsel open_)).setObjVal! "meaning" "The answer depends on a fact that is known only in part."
+    | [_], (_, v) :: _ => c.answer unknown v
+    | _, _ => (c.answer unknown (.deferToCounsel open_)).setObjVal! "meaning" <|
+        if unknown.isEmpty then "The answer depends on a fact that is known only in part." else "The answer depends on a fact that nobody knows."
   base.setObjVal! "versions" <| .arr <| (words.map fun w =>
     let those := all.filter (c.word ·.2 = w)
     Json.mkObj [("answer", w), ("count", those.length), ("first", Json.mkObj ((those.head?.map (·.1)).getD [])),
@@ -533,7 +562,8 @@ def Check.answerAll (c : Check) (all : List (List (String × Json) × Verdict)) 
 def runCheck (name : String) (facts : Json) : Except String Json := do
   let some c := checks.find? (·.name = name) | throw s!"no check called \"{name}\"; see lake exe check --list"
   let all ← c.runAll facts
-  let answer := match all with | [([], v)] => c.answer v | all => c.answerAll all
+  let unknown ← c.unknown facts
+  let answer := match all with | [([], v)] => c.answer unknown v | all => c.answerAll unknown all
   return answer.setObjVal! "not_given" (.arr (c.notGiven facts (c.joint (all.map (·.2)))).toArray)
 
 -- An answer that rests on a blank says so.

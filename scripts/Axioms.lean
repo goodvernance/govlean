@@ -1,4 +1,5 @@
 import GovLean
+import GovLean.Checks
 import Tests.Unit
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
